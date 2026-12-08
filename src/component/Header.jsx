@@ -38,12 +38,14 @@ const isValidPhone = (phone) => {
 
 function Header() {
     const {
-        emptyContact,contact,setContact,contacts,setContacts,
-        setAlertName,setAlertEmail,setAlertPhone,add,setAdd,
+        emptyContact,contact,setContact,contacts , 
+        setAlertName,setAlertEmail,
+        setAlertPhone,add,setAdd,
         editId,setEditId,showEditModal,setShowEditModal,
         showAddModal,setShowAddModal,showSingleDeleteModal,setShowSingleDeleteModal,
         singleDeleteId,setSingleDeleteId,remove,setRemove,
-        deleteMessage,setDeleteMessage,search,setSearch}= useContext(ContactInformation)
+        deleteMessage,setDeleteMessage,search,setSearch,
+        addContact,updateContact,deleteContact}= useContext(ContactInformation)
 
 const serchHandler = (event) => {
     setSearch(event.target.value)
@@ -157,39 +159,42 @@ const addedHandler = () => {
     }
 }
 
-const confirmAddHandler = () => {
+const confirmAddHandler = async () => {
     const newContact = {
         ...contact,
         phone: phoneNumber,
         id: v4(),
-    }
+    };
 
-    setContacts(contacts => [...contacts, newContact])
-    setDeleteMessage("1 مخاطب اضافه شد")
-    setShowAddModal(false)
-    cancelHandler()
-}
+    const result = await addContact(newContact);
+
+    if (result) {
+        setDeleteMessage("1 مخاطب اضافه شد");
+        setShowAddModal(false);
+        cancelHandler();
+    }
+};
 
 const cancelAddModalHandler = () => {
     setShowAddModal(false)
 }
 
 
-const confirmEditHandler = () => {
+
+const confirmEditHandler = async () => {
     const updatedContact = {
         ...contact,
         phone: phoneNumber,
+    };
+
+    const result = await updateContact(editId, updatedContact);
+
+    if (result) {
+        setDeleteMessage("مخاطب ویرایش شد");
+        setShowEditModal(false);
+        cancelHandler();
     }
-
-    setContacts(contacts => contacts.map(item =>
-        item.id === editId ? updatedContact : item
-    ))
-
-    setDeleteMessage("مخاطب ویرایش شد")
-
-    setShowEditModal(false)
-    cancelHandler()
-}
+};
 
 
 const removeHandler = (id) => {
@@ -202,14 +207,16 @@ const cancelSingleDeleteHandler = () => {
     setSingleDeleteId(null)
 }
 
-const confirmSingleDeleteHandler = () => {
-    const newContacts = contacts.filter((contact) => contact.id !== singleDeleteId)
+const confirmSingleDeleteHandler = async () => {
 
-    setContacts(newContacts)
-    setShowSingleDeleteModal(false)
-    setSingleDeleteId(null)
-    setDeleteMessage("1 مخاطب حذف شد")
-}
+    const result = await deleteContact(singleDeleteId);
+
+    if (result) {
+        setShowSingleDeleteModal(false);
+        setSingleDeleteId(null);
+        setDeleteMessage("1 مخاطب حذف شد");
+    }
+};
 
 
 if (add) {

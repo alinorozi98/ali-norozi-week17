@@ -10,7 +10,7 @@ function RemoveContact() {
     const [selectedContacts, setSelectedContacts] = useState([])
     const [showDeleteModal, setShowDeleteModal] = useState(false)
     
-    const { contacts,setContacts,search,setDeleteMessage,} = useContext(ContactInformation)
+    const { contacts,search,setDeleteMessage,deleteContact} = useContext(ContactInformation)
     const {addHandler, serchHandler,searchContacts,closeDeleteModeHandler } = useContext(HeaderContext)
 
     const selectContactHandler = (id) => {
@@ -29,18 +29,21 @@ const bulkRemoveHandler = () => {
     }
 }
 
-const confirmBulkRemoveHandler = () => {
-    const deletedCount = selectedContacts.length
+const confirmBulkRemoveHandler = async () => {
 
-    setContacts(contacts =>
-        contacts.filter(item => !selectedContacts.includes(item.id))
-    )
+    const deletedCount = selectedContacts.length;
 
-    setSelectedContacts([])
-    setShowDeleteModal(false)
-    setDeleteMessage(`${deletedCount} مخاطب حذف شد`)
-    closeDeleteModeHandler()
-}
+    const results = await Promise.all(
+        selectedContacts.map(id => deleteContact(id))
+    );
+
+    if (results.every(result => result === true)) {
+        setSelectedContacts([]);
+        setShowDeleteModal(false);
+        setDeleteMessage(`${deletedCount} مخاطب حذف شد`);
+        closeDeleteModeHandler();
+    }
+};
    
 return (
     <>
