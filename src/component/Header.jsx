@@ -6,6 +6,8 @@ import RemoveContact from "./RemoveContact"
 import { v4 } from "uuid"
 import styles from "./Header.module.css"
 import { ContactInformation } from "../context/ContactContext"
+import { HeaderContext } from "../context/HeaderContext";
+
 
 
 const convertToEnglish = (value) => {
@@ -40,8 +42,7 @@ const isValidPhone = (phone) => {
 function Header() {
     const {
         emptyContact,contact,setContact,contacts,setContacts,
-        alertName,setAlertName,alertEmail,setAlertEmail,
-        alertPhone,setAlertPhone,add,setAdd,
+        setAlertName,setAlertEmail,setAlertPhone,add,setAdd,
         editId,setEditId,showEditModal,setShowEditModal,
         showAddModal,setShowAddModal,showSingleDeleteModal,setShowSingleDeleteModal,
         singleDeleteId,setSingleDeleteId,remove,setRemove,
@@ -217,18 +218,9 @@ const confirmSingleDeleteHandler = () => {
 
 if (add) {
     return (
+        <HeaderContext.Provider value={{ cancelHandler,addedHandler,showHandler,isFormValid }}>
         <>
-            <AddContact
-                cancelHandler={cancelHandler}
-                editId={editId}
-                contact={contact}
-                addedHandler={addedHandler}
-                showHandler={showHandler}
-                alertName={alertName}
-                alertEmail={alertEmail}
-                alertPhone={alertPhone}
-                isFormValid={isFormValid}
-            />
+            <AddContact/>
 
             {showEditModal && (
                 <div className={styles.modalBox}>
@@ -280,25 +272,20 @@ if (add) {
                 </div>
             )}
         </>
+        </HeaderContext.Provider>
     )
 }
 
 else if (remove) {
     return (
-        <RemoveContact
-            contacts={contacts}
-            setContacts={setContacts}
-            search={search}
-            serchHandler={serchHandler}
-            searchContacts={searchContacts}
-            addHandler={addHandler}
-            onClose={closeDeleteModeHandler}
-            setDeleteMessage={setDeleteMessage}
-        />
+        <HeaderContext.Provider value={{ addHandler,serchHandler,searchContacts,closeDeleteModeHandler }}>
+        <RemoveContact/>
+        </HeaderContext.Provider>
     )
 }
 
 return (
+    <HeaderContext.Provider value={{ removeHandler,searchContacts ,editHandler}}>
     <>
         {deleteMessage && (
             <div className={styles.message}>
@@ -356,13 +343,9 @@ return (
             </span>
         </div>
 
-        <ContactList
-            contacts={contacts}
-            removeHandler={removeHandler}
-            editHandler={editHandler}
-            searchContacts={searchContacts}
-        />
+        <ContactList/>
     </>
+    </HeaderContext.Provider>
 )
 
 }

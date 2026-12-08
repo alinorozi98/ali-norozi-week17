@@ -3,11 +3,13 @@ import { useState,useContext } from "react"
 import Choiss from "./Choiss"
 import styles from "./contactList.module.css"
 import { ContactInformation } from "../context/ContactContext"
+import { HeaderContext } from "../context/HeaderContext"
 
-function ContactList({ removeHandler, editHandler, searchContacts=[], selectedContacts=[] , selectContactHandler }) {
+function ContactList({ selectedContacts=[] , selectContactHandler }) {
     const [show, setShow] = useState(null)
 
     const {contacts,remove } = useContext(ContactInformation)
+    const {searchContacts=[],editHandler}= useContext(HeaderContext)
 
 
     const openHandler = (id) => {
@@ -51,9 +53,8 @@ function ContactList({ removeHandler, editHandler, searchContacts=[], selectedCo
                                                 {
                                                     show === item.id && (
                                                         <Choiss
-                                                            removeHandler={removeHandler}
-                                                            editHandler={() => editClickHandler(item)}
-                                                            data={item.id}
+                                                         editHandler={() => editClickHandler(item)}
+                                                         data={item.id}
                                                         />
                                                     )
                                                 }

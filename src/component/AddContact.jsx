@@ -1,14 +1,11 @@
 import { useContext } from "react"
 import styles from "./AddContact.module.css"
 import { ContactInformation } from "../context/ContactContext"
+import { HeaderContext } from "../context/HeaderContext"
 
-function AddContact({
-    cancelHandler,
-    addedHandler,
-    showHandler,
-    isFormValid,
-}) {
+function AddContact() {
     const {editId,contact,alertName,alertEmail,alertPhone}= useContext(ContactInformation)
+    const { cancelHandler,addedHandler,showHandler,isFormValid } = useContext(HeaderContext);
 
     return (
         <div className={styles.contact}>

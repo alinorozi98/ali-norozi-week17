@@ -1,13 +1,24 @@
+import { useContext } from "react";
+import styles from "./choiss.module.css";
+import { HeaderContext } from "../context/HeaderContext";
 
-import styles from "./choiss.module.css"
+function Choiss({ data, editHandler }) {
 
-function Choiss({ removeHandler, data, editHandler }) {
+    const { removeHandler } = useContext(HeaderContext);
+
     return (
         <div className={styles.chois}>
-            <p onClick={editHandler}>ویرایش</p>
-            <p onClick={() => removeHandler(data)}>حذف</p>
+
+            <p onClick={editHandler}>
+                ویرایش
+            </p>
+
+            <p onClick={() => removeHandler(data)}>
+                حذف
+            </p>
+
         </div>
     )
 }
 
-export default Choiss
+export default Choiss;

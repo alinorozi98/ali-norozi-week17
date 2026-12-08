@@ -3,17 +3,15 @@ import { useState,useContext } from "react"
 import ContactList from "./ContactList"
 import styles from "./Header.module.css"
 import { ContactInformation } from "../context/ContactContext"
+import { HeaderContext } from "../context/HeaderContext"
 
-function RemoveContact({
-    serchHandler,
-    addHandler,
-    onClose,
-}) {
+function RemoveContact() {
 
     const [selectedContacts, setSelectedContacts] = useState([])
     const [showDeleteModal, setShowDeleteModal] = useState(false)
     
-    const { contacts,setContacts,search,searchContacts,setDeleteMessage,} = useContext(ContactInformation)
+    const { contacts,setContacts,search,setDeleteMessage,} = useContext(ContactInformation)
+    const {addHandler, serchHandler,searchContacts,closeDeleteModeHandler } = useContext(HeaderContext)
 
     const selectContactHandler = (id) => {
         setSelectedContacts(selectedContacts => {
@@ -41,7 +39,7 @@ const confirmBulkRemoveHandler = () => {
     setSelectedContacts([])
     setShowDeleteModal(false)
     setDeleteMessage(`${deletedCount} مخاطب حذف شد`)
-    onClose()
+    closeDeleteModeHandler()
 }
    
 return (
@@ -64,7 +62,7 @@ return (
                 👤−
             </span>
 
-            <span onClick={onClose} title="بازگشت">
+            <span onClick={closeDeleteModeHandler} title="بازگشت">
                 🔙
             </span>
 
