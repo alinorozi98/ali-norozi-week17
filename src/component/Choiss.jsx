@@ -9,13 +9,8 @@ function Choiss({ data, editHandler }) {
     return (
         <div className={styles.chois}>
 
-            <p onClick={editHandler}>
-                ویرایش
-            </p>
-
-            <p onClick={() => removeHandler(data)}>
-                حذف
-            </p>
+            <p onClick={editHandler}>ویرایش</p>
+            <p onClick={() => removeHandler(data)}>حذف</p>
 
         </div>
     )

@@ -15,7 +15,6 @@ function ContactList({ selectedContacts=[] , selectContactHandler }) {
     const openHandler = (id) => {
         setShow(show === id ? null : id)
     }
-
     const editClickHandler = (item) => {
         setShow(null)
         editHandler(item)

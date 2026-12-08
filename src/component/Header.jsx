@@ -33,11 +33,8 @@ const isValidEmail = (email) => {
 const isValidPhone = (phone) => {
     const englishPhone = convertToEnglish(phone.trim())
     const onlyNumbers = englishPhone.split("").every(number => "0123456789".includes(number))
-
     return englishPhone.length === 11 && englishPhone.startsWith("09") && onlyNumbers
 }
-
-
 
 function Header() {
     const {
@@ -47,7 +44,6 @@ function Header() {
         showAddModal,setShowAddModal,showSingleDeleteModal,setShowSingleDeleteModal,
         singleDeleteId,setSingleDeleteId,remove,setRemove,
         deleteMessage,setDeleteMessage,search,setSearch}= useContext(ContactInformation)
-
 
 const serchHandler = (event) => {
     setSearch(event.target.value)
