@@ -1,0 +1,124 @@
+.headers {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 5px;
+}
+
+.headers label {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.headers input {
+    width: 900px;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid black;
+}
+
+.headers span {
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.headers span:hover {
+    transform: scale(1.1);
+}
+
+.headers span {
+    user-select: none;
+}
+
+.activeIcon {
+    cursor: pointer;
+}
+
+.disabledIcon {
+    opacity: 0.35;
+    cursor: not-allowed !important;
+}
+
+.modalBox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    width: 600px;
+    padding: 55px 25px;
+    background-color: rgb(210, 211, 211);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.modal p {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+}
+
+.modalButtons {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 45px;
+}
+
+.modalButtons button {
+    min-width: 120px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.modalButtons button:hover {
+    transform: scale(1.1);
+}
+
+.cancelButton {
+    background-color: #9ba6b2;
+    font-weight: 500;
+}
+
+.deleteButton {
+    background-color: #e97880;
+    font-weight: 500;
+}
+
+.message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1100;
+    padding: 15px 25px;
+    color: white;
+    background-color: #299bd1;
+    border-radius: 5px;
+    animation: hideMessage 4s forwards;
+}
+
+@keyframes hideMessage {
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+.editButton {
+    background-color: #299bd1;
+    color: white;
+    font-weight: 500;
+}
