@@ -1,17 +1,15 @@
-
+import { useContext } from "react"
 import styles from "./AddContact.module.css"
+import { ContactInformation } from "../context/ContactContext"
 
 function AddContact({
     cancelHandler,
-    editId,
-    contact,
     addedHandler,
     showHandler,
-    alertName,
-    alertEmail,
-    alertPhone,
     isFormValid,
 }) {
+    const {editId,contact,alertName,alertEmail,alertPhone}= useContext(ContactInformation)
+
     return (
         <div className={styles.contact}>
             <span onClick={cancelHandler}>🪪</span>

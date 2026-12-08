@@ -1,19 +1,12 @@
 
-import { useEffect, useState } from "react"
+import { useContext} from "react"
 import AddContact from "./AddContact"
 import ContactList from "./ContactList"
 import RemoveContact from "./RemoveContact"
 import { v4 } from "uuid"
 import styles from "./Header.module.css"
+import { ContactInformation } from "../context/ContactContext"
 
-
-const emptyContact = {
-    id: "",
-    name: "",
-    email: "",
-    work: "",
-    phone: "",
-}
 
 const convertToEnglish = (value) => {
     return value
@@ -45,43 +38,14 @@ const isValidPhone = (phone) => {
 
 
 function Header() {
-    const [contact, setContact] = useState(emptyContact)
-
-    const [contacts, setContacts] = useState(() => {
-        const savedContacts = localStorage.getItem("contacts")
-
-        if (savedContacts) {
-            try {
-                const parsedContacts = JSON.parse(savedContacts)
-                return Array.isArray(parsedContacts) ? parsedContacts : []
-            } catch {
-                return []
-            }
-        }
-
-        return []
-    })
-
-    const [alertName, setAlertName] = useState("")
-    const [alertEmail, setAlertEmail] = useState("")
-    const [alertPhone, setAlertPhone] = useState("")
-
-    const [add, setAdd] = useState(false)
-    const [editId, setEditId] = useState(null)
-
-    const [showEditModal, setShowEditModal] = useState(false)
-    const [showAddModal, setShowAddModal] = useState(false)
-    const [showSingleDeleteModal, setShowSingleDeleteModal] = useState(false)
-
-    const [singleDeleteId, setSingleDeleteId] = useState(null)
-
-    const [remove, setRemove] = useState(false)
-    const [deleteMessage, setDeleteMessage] = useState("")
-    const [search, setSearch] = useState("")
-
-    useEffect(() => {
-        localStorage.setItem("contacts", JSON.stringify(contacts))
-    }, [contacts])
+    const {
+        emptyContact,contact,setContact,contacts,setContacts,
+        alertName,setAlertName,alertEmail,setAlertEmail,
+        alertPhone,setAlertPhone,add,setAdd,
+        editId,setEditId,showEditModal,setShowEditModal,
+        showAddModal,setShowAddModal,showSingleDeleteModal,setShowSingleDeleteModal,
+        singleDeleteId,setSingleDeleteId,remove,setRemove,
+        deleteMessage,setDeleteMessage,search,setSearch}= useContext(ContactInformation)
 
 
 const serchHandler = (event) => {

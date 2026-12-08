@@ -1,10 +1,14 @@
 
-import { useState } from "react"
+import { useState,useContext } from "react"
 import Choiss from "./Choiss"
 import styles from "./contactList.module.css"
+import { ContactInformation } from "../context/ContactContext"
 
-function ContactList({ contacts, removeHandler, editHandler, remove, searchContacts=[], selectedContacts=[] , selectContactHandler }) {
+function ContactList({ removeHandler, editHandler, searchContacts=[], selectedContacts=[] , selectContactHandler }) {
     const [show, setShow] = useState(null)
+
+    const {contacts,remove } = useContext(ContactInformation)
+
 
     const openHandler = (id) => {
         setShow(show === id ? null : id)

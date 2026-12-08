@@ -1,21 +1,19 @@
 
-import { useState } from "react"
+import { useState,useContext } from "react"
 import ContactList from "./ContactList"
 import styles from "./Header.module.css"
+import { ContactInformation } from "../context/ContactContext"
 
 function RemoveContact({
-    contacts,
-    setContacts,
-    search,
     serchHandler,
-    searchContacts,
     addHandler,
     onClose,
-    setDeleteMessage,
 }) {
 
     const [selectedContacts, setSelectedContacts] = useState([])
     const [showDeleteModal, setShowDeleteModal] = useState(false)
+    
+    const { contacts,setContacts,search,searchContacts,setDeleteMessage,} = useContext(ContactInformation)
 
     const selectContactHandler = (id) => {
         setSelectedContacts(selectedContacts => {
